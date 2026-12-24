@@ -59,6 +59,32 @@ TEMPLATES = {
         "cancel": ["{name} iptal"],
         "close": ["{name} kapat", "{name} oturumu kapat"],
     },
+    "it": {
+        "dictate": ["{name} ascolta"],
+        "read": ["{name} leggi"],
+        "next": [
+            {"phrase": "prossimo", "whole_utterance": True},
+            "prossima parte",
+        ],
+        "prev": [
+            "parte precedente",
+            {"phrase": "precedente", "whole_utterance": True},
+            "torna indietro",
+        ],
+        "pause": [
+            "fermati",
+            {"phrase": "pausa", "whole_utterance": True},
+            "{name} fermati",
+        ],
+        "resume": [
+            {"phrase": "continua", "whole_utterance": True},
+            "continua a leggere",
+        ],
+        "done": ["{name} fatto"],
+        "send": ["{name} invia"],
+        "cancel": ["{name} annulla"],
+        "close": ["{name} chiudi", "{name} chiudi la sessione"],
+    },
     "en": {
         "dictate": ["{name} listen"],
         "read": ["{name} read"],

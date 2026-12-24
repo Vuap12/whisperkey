@@ -96,6 +96,7 @@ def test_language_from_model_folder():
     assert commands.language_of("voices/vosk-model-small-tr-0.3") == "tr"
     assert commands.language_of("voices/vosk-model-small-en-us-0.15") == "en"
     assert commands.language_of("voices/vosk-model-small-pl-0.22") == "pl"
+    assert commands.language_of("voices/vosk-model-small-it-0.22") == "it"
     assert commands.language_of("voices/vosk-model-small-de-0.15") == "en"
 
 
@@ -134,6 +135,42 @@ def test_polish_commands_and_normal_sentence():
     finally:
         commands.configure(name="dayı", lang="tr")
 
+
+
+def test_italian_commands_and_normal_sentence():
+    from whisperkey import commands
+    from whisperkey.commands import intent
+
+    commands.configure(name="computer", lang="it")
+    try:
+        assert phrases("idle")["computer ascolta"] == "dictate"
+        assert phrases("idle")["computer leggi"] == "read"
+        assert phrases("idle")["computer chiudi"] == "close"
+        assert phrases("dictating")["computer fatto"] == "done"
+        assert phrases("dictating")["computer invia"] == "send"
+        assert phrases("dictating")["computer annulla"] == "cancel"
+        assert phrases("reading")["prossimo"] == "next"
+        assert phrases("reading")["precedente"] == "prev"
+        assert phrases("reading")["fermati"] == "pause"
+        assert phrases("reading")["continua"] == "resume"
+        assert commands.clashes(None, "computer", "it") == []
+
+        assert intent("computer ascolta", "idle") == "dictate"
+        assert intent("computer leggi", "idle") == "read"
+        assert intent("computer chiudi la sessione", "idle") == "close"
+        assert intent("computer fatto", "dictating") == "done"
+        assert intent("computer invia", "dictating") == "send"
+        assert intent("computer annulla", "dictating") == "cancel"
+        assert intent("prossima parte", "reading") == "next"
+        assert intent("parte precedente", "reading") == "prev"
+        assert intent("per favore fermati", "reading") == "pause"
+        assert intent("continua a leggere", "reading") == "resume"
+        assert intent("il prossimo treno arriva tra cinque minuti", "reading") is None
+        assert intent("l'autobus precedente è già partito", "reading") is None
+        assert intent("prossimo", "idle") is None
+        assert intent("oggi il tempo è bello", "idle") is None
+    finally:
+        commands.configure(name="dayı", lang="tr")
 
 def test_whole_utterance_template_rule_is_language_agnostic(monkeypatch):
     template = {action: list(items) for action, items in commands.TEMPLATES["en"].items()}
